@@ -1,0 +1,21 @@
+﻿@model MyMvcApplication.Models.Product
+
+<h2>Edit Product</h2>
+
+@if (Model != null)
+{
+    <form asp-action="UpdateProductPrice" method="post">
+        <input type="hidden" asp-for="Id" />
+        <p>ID: @Model.Id</p>
+        <p>Name: <input asp-for="Name" required /></p>
+        <p>Price: <input asp-for="Price" required /></p>
+
+        <button type="submit">Update Product</button>
+    </form>
+}
+else
+{
+    <p style="color:red;">Product not found.</p>
+}
+
+<a href="/Product/DisplayAllProducts">Back to List</a>

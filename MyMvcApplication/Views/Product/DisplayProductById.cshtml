@@ -1,0 +1,16 @@
+﻿@model MyMvcApplication.Models.Product
+
+<h2>Product Details</h2>
+
+@if (Model != null)
+{
+    <p><b>ID:</b> @Model.Id</p>
+    <p><b>Name:</b> @Model.Name</p>
+    <p><b>Price:</b> @Model.Price</p>
+}
+else
+{
+    <p style="color:red;">Product not found.</p>
+}
+
+<a href="/Product/DisplayAllProducts">Back to Product List</a>

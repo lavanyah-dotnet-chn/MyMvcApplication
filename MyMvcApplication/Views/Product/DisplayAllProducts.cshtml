@@ -1,0 +1,34 @@
+﻿@model List<MyMvcApplication.Models.Product>
+
+<h2>Product List</h2>
+
+<a class="btn btn-primary" href="/Product/AddNewProduct">Add New Product</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var p in Model)
+
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.Price</td>
+            <td>
+                <a href="/Product/DisplayProductById?id=@p.Id">View</a> |
+                <a href="/Product/UpdateProductPrice?id=@p.Id">Edit</a> |
+                <a href="/Product/DeleteProduct?id=@p.Id"
+                   onclick="return confirm('Are you sure you want to delete this product?')">Delete</a>
+            </td>
+        </tr>
+
+    }
+</table>
+
+
+

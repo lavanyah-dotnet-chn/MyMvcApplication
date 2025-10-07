@@ -1,0 +1,22 @@
+﻿@model MyMvcApplication.Models.Product
+
+<h2>Delete Product</h2>
+
+@if (Model != null)
+{
+    <p>Are you sure you want to delete the following product?</p>
+    <p><strong>ID:</strong> @Model.Id</p>
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Price:</strong> @Model.Price</p>
+
+    <form asp-action="DeleteProduct" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" style="color:red;">Delete</button>
+    </form>
+}
+else
+{
+    <p style="color:red;">Product not found.</p>
+}
+
+<a href="/Product/DisplayAllProducts">Back to List</a>

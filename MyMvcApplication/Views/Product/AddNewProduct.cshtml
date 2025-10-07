@@ -1,0 +1,13 @@
+﻿@model MyMvcApplication.Models.Product
+
+<h2>Add New Product</h2>
+
+<form asp-action="AddNewProduct" method="post">
+    <p>ID: <input asp-for="Id" required /></p>
+    <p>Name: <input asp-for="Name" required /></p>
+    <p>Price: <input asp-for="Price" required /></p>
+
+    <button type="submit">Add Product</button>
+</form>
+
+<a href="/Product/DisplayAllProducts">Back to Product List</a>
